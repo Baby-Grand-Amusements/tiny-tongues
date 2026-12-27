@@ -1,0 +1,8 @@
+[
+ {"place": 1, "booth": 4, "card": "The Purist", "name": "Etc.", "bytes": 157, "idea": 28, "size": 23.5, "reach": 20, "works": 8, "told": 10, "total": 89.5, "dir": "etc"},
+ {"place": 2, "booth": 2, "card": "The Specialist", "name": "Patter", "bytes": 504, "idea": 30, "size": 15.1, "reach": 24, "works": 10, "told": 9, "total": 88.1, "dir": "patter"},
+ {"place": 3, "booth": 6, "card": "The Performer", "name": "Piggyback", "bytes": 468, "idea": 28, "size": 15.6, "reach": 24, "works": 10, "told": 10, "total": 87.6, "dir": "piggyback"},
+ {"place": 4, "booth": 1, "card": "The Miser", "name": "Shibori", "bytes": 223, "idea": 26, "size": 21.0, "reach": 19, "works": 10, "told": 10, "total": 86.0, "dir": "shibori"},
+ {"place": 5, "booth": 5, "card": "The Machinist", "name": "Umpteen", "bytes": 259, "idea": 25, "size": 19.9, "reach": 20, "works": 10, "told": 10, "total": 84.9, "dir": "umpteen"},
+ {"place": 6, "booth": 3, "card": "The Trickster", "name": "Passim", "bytes": 502, "idea": 28, "size": 15.1, "reach": 22, "works": 10, "told": 9, "total": 84.1, "dir": "passim"}
+]

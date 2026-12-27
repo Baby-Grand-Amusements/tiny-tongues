@@ -1,0 +1,5 @@
+{5[1],8[1]5[1]}
+
+How many words could Hawaiian have? It has 5 vowels and 8 consonants, and a consonant must be
+followed by a vowel. So a word is any number of: a vowel (5 ways, 1 letter), or a consonant and
+a vowel. Row by row: words of 1 letter, 2 letters, 3 letters... all the way to 100 letters.

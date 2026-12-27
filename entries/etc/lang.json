@@ -1,0 +1,3 @@
+{"name": "Etc.", "tagline": "You draw the start of a picture. It carries on.",
+ "for": "Growing patterns, fractals, counters and row-by-row machines from a small worked example, with no commands at all.",
+ "host": "ruby", "source": "etc.rb", "run": "ruby {src} {p}", "flags": ""}

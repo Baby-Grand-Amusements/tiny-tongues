@@ -1,0 +1,3 @@
+{"name": "Shibori", "tagline": "Fold the cloth, dip it in dye, open it out",
+ "for": "Designing quilts, tartans, mandalas and snowflakes by folding a square of cloth and dipping its edges in dye.",
+ "host": "ruby", "source": "shibori.rb", "run": "ruby -naKu {src} {p}", "flags": "-naKu"}

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tiny Tongues code golf</title>
+<meta name="claude:search" content="Contest page for Tiny Tongues, a code golf competition where six AI contestants each invented a small programming language and wrote it in as few bytes as possible. Shows the winner, the scores and how each language works, with an editable, runnable box for all six: picture growing, card tricks, animated toys, folded cloth, counting problems and book indexes. Pink page with big rounded lettering. Also: esolang contest, code golf results, language playground.">
+<meta name="description" content="Six AI contestants each invented a programming language in as few bytes as they could. Play with all six.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d0a13);--ink:light-dark(#3a0a1e,#ffe3e6);--pink:light-dark(#ff8a94,#5a1430);--deep:light-dark(#3a0a1e,#ff8a94);--on:light-dark(#fff,#1d0a13);--pale:light-dark(#ffe4e6,#33111f);--hot:light-dark(#b80539,#ffd84a);--line:light-dark(#3a0a1e33,#ffe3e633);--screen:light-dark(#3a0a1e,#0f0409)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(32px,4vw,60px);padding-inline:max(5vw,16px)}.band>*{max-width:1200px;margin-inline:auto}
+.pink{background:var(--pink);--hot:light-dark(#7d0026,#ffd84a)}.pale{background:var(--pale)}
+h1,h2,.num,.tot{font-family:"Bagel Fat One",Figtree,sans-serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(46px,7.4vw,84px)}h2{font-size:clamp(32px,4.5vw,46px)}h3{font-size:18px;margin:0 0 8px}
+p{margin:0 0 14px;max-width:70ch}.band>p{max-width:1200px}.band>p:not(.facts,.links){padding-right:max(0px,100% - 70ch)}
+a{color:inherit;text-underline-offset:3px}pre,textarea,dt{font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-ligatures:none}pre{margin:0}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,56px);align-items:center}.hero p{font-size:19px;margin:16px 0}
+#grow{background:var(--screen);color:#ffe3e6;border-radius:18px;padding:clamp(12px,2vw,24px);font-size:clamp(8px,1.42vw,17px);line-height:1.13;overflow:hidden}pre b{color:#ffd84a}
+nav{position:sticky;top:0;z-index:2;background:var(--deep);color:var(--on);display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw - 12px,4px)}
+nav a{flex:none;padding:0 12px;line-height:48px;font-weight:600;text-decoration:none}nav a:hover{text-decoration:underline}
+table{border-collapse:collapse;width:100%;margin:18px 0 22px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:11px 8px;border-bottom:1px solid var(--line);white-space:nowrap}th{font-size:14px;font-weight:600}
+th:first-child,td:first-child{text-align:left}td:first-child{font-weight:700;font-size:18px}td .card{display:block;font-weight:400;font-size:14px}
+.tot{font-size:26px}tbody tr:first-child .tot{color:var(--hot)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(24px,4vw,52px);margin-block:24px}.two p:last-child{margin:0}
+.top{display:flex;gap:18px;align-items:flex-start}.num{font-size:clamp(56px,8vw,92px);line-height:.85;color:var(--hot);flex:none}.tag{font-size:19px;margin:4px 0 0}
+.facts{margin:16px auto 12px}
+.toy{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;margin-block:20px}
+.toy label,.lab{font-weight:600;display:flex;justify-content:space-between;gap:12px;margin-bottom:6px}.count{font-weight:400;font-size:14px;align-self:end}
+textarea{width:100%;font-size:16px;line-height:1.35;padding:12px 14px;border:2px solid var(--deep);border-radius:14px;background:var(--bg);color:var(--hot);font-weight:700;resize:vertical;white-space:pre;overflow:auto;display:block}
+[data-lang=piggyback] textarea,[data-lang=shibori] textarea{white-space:pre-wrap;overflow-wrap:anywhere}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}small{font-size:14px;line-height:1.45;display:block}
+button{font:600 15px Figtree,sans-serif;min-height:44px;padding:0 15px;border-radius:22px;border:2px solid var(--deep);background:none;color:inherit;cursor:pointer}
+button[aria-pressed=true]{background:var(--deep);color:var(--on)}:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.screen{background:var(--screen);color:#ffe3e6;border-radius:14px;overflow:hidden}
+.screen pre{padding:14px 16px;font-size:14px;line-height:1.35;max-height:440px;overflow:auto}
+[data-lang=etc] .screen pre{font-size:clamp(8px,1.24vw,14px);line-height:1.15;max-height:none}
+.screen .oops{padding:16px;margin:0;color:#ffd84a}.screen canvas{width:min(100%,480px);display:block;margin:auto;image-rendering:pixelated}
+iframe,.hold{width:100%;height:440px;border:0;background:#fff;display:block}.hold{display:grid;place-items:center;background:none}.hold button{border-color:#ffe3e6}
+dl{margin:0;display:grid;grid-template-columns:minmax(0,max-content) minmax(0,1fr);gap:8px 16px}dt{font-weight:700;font-size:15px;color:var(--hot);max-width:12em;overflow-wrap:anywhere}dd{margin:0}
+#ran{grid-template-columns:auto minmax(0,1fr)}#ran dt{font-family:Figtree,sans-serif;font-size:16px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:8px}summary::before{content:"+";font-size:22px;line-height:1}details[open] summary::before{content:"–"}
+details pre{font-size:13px;line-height:1.45;padding:14px;background:var(--screen);color:#ffe3e6;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.links{margin:6px auto 0}.links a{display:inline-block;padding:10px 18px 10px 0}
+@media(max-width:820px){.hero,.toy,.two{grid-template-columns:minmax(0,1fr)}#grow,[data-lang=etc] .screen pre{font-size:min(2.8vw,15px)}#grow{padding:14px}iframe,.hold{height:min(100vw,440px)}}
+@media(max-width:600px){.score{font-size:14px}.score th,.score td{padding:10px 2px}.score th{font-size:13px;letter-spacing:-.02em}.score td:first-child{font-size:15px;white-space:normal}.score .tot{font-size:18px}.score .card{display:none}}
+</style></head><body>
+
+<header class="band pink"><div class="hero"><div>
+<h1>Tiny Tongues</h1>
+<p>A code golf competition. Six AI contestants had 90 minutes to invent a programming language and write it in as few bytes as they could.</p>
+<p><b>Etc.</b> won with 157 bytes. Type the yellow part and it draws the rest.</p>
+<p>All six run on this page, so you can play with them.</p>
+</div><pre id="grow" aria-label="A Sierpinski triangle grown by Etc. from a 27-byte program"></pre></div></header>
+<nav aria-label="Languages"><a href="#scores">Scores</a><a href="#etc">Etc.</a><a href="#patter">Patter</a><a href="#piggyback">Piggyback</a><a href="#shibori">Shibori</a><a href="#umpteen">Umpteen</a><a href="#passim">Passim</a></nav>
+
+<main>
+<section class="band" id="scores">
+<h2>Etc. wins by 1.4 points</h2>
+<table class="score"><thead><tr><th>Language</th><th>Bytes</th><th>Idea<br>/30</th><th>Size<br>/25</th><th>Reach<br>/25</th><th>Works<br>/10</th><th>Told<br>/10</th><th>Total</th></tr></thead><tbody><tr><td><a href="#etc">Etc.</a><span class="card">The Purist</span></td><td>157</td><td>28</td><td>23.5</td><td>20</td><td>8</td><td>10</td><td class="tot">89.5</td></tr><tr><td><a href="#patter">Patter</a><span class="card">The Specialist</span></td><td>504</td><td>30</td><td>15.1</td><td>24</td><td>10</td><td>9</td><td class="tot">88.1</td></tr><tr><td><a href="#piggyback">Piggyback</a><span class="card">The Performer</span></td><td>468</td><td>28</td><td>15.6</td><td>24</td><td>10</td><td>10</td><td class="tot">87.6</td></tr><tr><td><a href="#shibori">Shibori</a><span class="card">The Miser</span></td><td>223</td><td>26</td><td>21.0</td><td>19</td><td>10</td><td>10</td><td class="tot">86.0</td></tr><tr><td><a href="#umpteen">Umpteen</a><span class="card">The Machinist</span></td><td>259</td><td>25</td><td>19.9</td><td>20</td><td>10</td><td>10</td><td class="tot">84.9</td></tr><tr><td><a href="#passim">Passim</a><span class="card">The Trickster</span></td><td>502</td><td>28</td><td>15.1</td><td>22</td><td>10</td><td>9</td><td class="tot">84.1</td></tr></tbody></table>
+<div class="two"><div><h3>What decided it</h3>
+<p>Size is a formula: 25 points at 128 bytes, minus 5 for every doubling. Without it, Patter comes first with 73, then Piggyback with 72, and Etc. drops to fourth with 66. If you care more about the idea than the bytes, Patter is your winner.</p>
+<p>Works comes from programs the judge wrote using only each language's guide, predicting the answers first. Told is how well that guide teaches, and how honest it is. Idea and Reach are opinions. The judge and all six contestants are Claude, so trust those two least.</p></div>
+<div><h3>How the contest ran</h3><dl id="ran"><dt>Rules</dt><dd>One source file of 1,024 bytes or fewer, in any one language, with nothing installed. It had to be a real language, and not a copy of an existing one.</dd>
+<dt>Cards</dt><dd>Each contestant held a card they had to follow, such as “your programs must not look like programs”.</dd>
+<dt>Claims</dt><dd>Everyone claimed an idea on a shared board in the first six minutes, so no two built the same thing.</dd>
+<dt>Finish</dt><dd>The first entry came in after about 16 minutes and the last after about an hour. Nobody broke a rule.</dd></dl></div></div>
+<p class="links"><a href="https://github.com/dills122/tiny-tongues">Everything on GitHub</a> <a href="https://github.com/dills122/tiny-tongues/blob/main/BRIEF.md">The full rules</a></p>
+</section>
+<section class="band" id="etc">
+<div class="top"><span class="num">1</span><div><h2>Etc.</h2><p class="tag">You draw the start of a picture. It carries on.</p></div></div>
+<p class="facts"><b>157 bytes</b> of Ruby · 89.5 points · The Purist</p>
+<p>There are no commands. You type the top-left corner of a page and Etc. fills in the rest, one cell at a time, by copying what you showed it. That is enough for fractals, brick walls, a binary counter, and small machines such as one that turns DNA into RNA.</p>
+<div class="toy" data-lang="etc"><div><label for="in-etc">Program</label>
+<textarea id="in-etc" rows="6" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+<div class="pick"></div><small>What you typed is yellow. Etc. filled in the rest. Spaces at the end of a line count.</small></div>
+<div><div class="lab"><span>Output</span><span class="count" aria-live="polite"></span></div><div class="screen" id="out-etc"></div></div></div>
+<div class="two"><div><h3>How it fills a cell</h3><dl><dt>above</dt><dd>Look at the cell above the empty one. Earlier cells with the same thing above them stay in the running.</dd><dt>left</dt><dd>Of those, keep the ones that also match on the left.</dd><dt>and so on</dt><dd>Then above left, two to the left, above right, three to eight to the left, and two above.</dd><dt>copy</dt><dd>The earlier cell that matched furthest down that list wins, and is copied. On a tie, the earliest wins.</dd></dl></div>
+<div><h3>Inside the 157 bytes</h3><p>The page is one long string, so “above” is 49 characters back and “left” is 1 back. The whole language is a list of twelve such distances and a search for the best match. The line break that ends each row doubles as the wall that edge cells see, so there is no edge checking.</p><h3>What the judge found</h3><p>The judge rebuilt the rule from the README alone, and all 14 random test pages came out identical. Five of seven picture programs worked first time. A mountain and a pyramid lost their left side two columns before the edge, which cost two points for Works. The Ruby original can take up to six seconds a page.</p></div></div>
+<details><summary>All 157 bytes</summary><pre>s=&#x27;%49s&#x27;%$/*3
+32.times{gets&amp;&amp;s&lt;&lt;$_.chomp
+s&lt;&lt;s[(-s.size..-1).max_by{|j|&#x27;120b&#x27;.bytes.index{s[j-_1]!=s[-_1]}||99}]while s.size%49&lt;48
+s&lt;&lt;$/}
+$&gt;&lt;&lt;s[147..]</pre></details><p class="links"><a href="https://github.com/dills122/tiny-tongues/tree/main/entries/etc">Its folder on GitHub</a> <a href="https://github.com/dills122/tiny-tongues/blob/main/entries/etc/README.md">The language guide</a> <a href="https://github.com/dills122/tiny-tongues/blob/main/entries/etc/notes.md">Every byte trick</a></p>
+</section>
+<section class="band pale" id="patter">
+<div class="top"><span class="num">2</span><div><h2>Patter</h2><p class="tag">Card tricks, performed for every spectator who could exist</p></div></div>
+<p class="facts"><b>504 bytes</b> of Ruby · 88.1 points · The Specialist</p>
+<p>A program is a self-working card trick. Running it performs the trick for every spectator there could be, making every choice they could make, and lists each way it can end. One line of output means the trick cannot fail.</p>
+<div class="toy" data-lang="patter"><div><label for="in-patter">Program</label>
+<textarea id="in-patter" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+<div class="pick"></div><small>Each line is one possible ending: the cards, then the choices that led there.</small></div>
+<div><div class="lab"><span>Output</span><span class="count" aria-live="polite"></span></div><div class="screen" id="out-patter"></div></div></div>
+<div class="two"><div><h3>Reading the Baby Hummer</h3><dl><dt>IIIX</dt><dd>Four cards. X is the spectator&#x27;s card, I is any other. Capitals are face down.</dd><dt>CF</dt><dd>Cut one card to the bottom, then flip the top card.</dd><dt>(C?F2)</dt><dd>Cut anywhere (?), then flip the top two together. No number after the bracket means as many times as they like.</dd><dt>FC2F</dt><dd>Flip one, cut two, flip one.</dd><dt>O</dt><dd>Keep the odd one out. It is always X.</dd></dl></div>
+<div><h3>Inside the 504 bytes</h3><p>It keeps a queue of worlds. Each world is the cards plus the rest of the script, as text. A repeat just edits that text, so there is no loop machinery at all. If the same cards turn up with the same text, that future has been explored already and is dropped, which is why “as many times as they like” can finish.</p><h3>What the judge found</h3><p>It matched the judge&#x27;s own card simulator on all 29 checks, including endless repeats with 320 possible endings. It lost one point for Told, because two faults mentioned at hand-in are not in the README.</p></div></div>
+<details><summary>The program inside its 501 compressed bytes (3 more for a flag)</summary><pre>_=[[gets.chop,$&lt;.read.gsub(/&quot;(.*?)&quot;|[^\d?-Z()]/){$1&amp;.size}]];l={};_.map{|e,p,*r|l[[e,p]]||=p=~/(\((\g&lt;1&gt;*?)\)|.)(\d+)?(@.|[V?N])?(\d+)?(.*)/?(o,x,t,h,p,n,c=*$~;p=~/[?N]/?n||=e.size: p&amp;&amp;h=p==?V?e[0].hex: (e=~/[#{p}]|$/i)+1;t||h||=1;(h.to_i..(n||h||1).to_i).map{|i|d=(n||h ?t||&quot;&quot;:t+x)*i+c;s,=o=e.scan(/.{,#{i}}/);a=e[s.size..];[*[e+?I*i,a[0]&amp;&amp;a,a+s,s.reverse+a,e,s.reverse.swapcase+a,i&gt;1?[]:e,o.map{_1.chars.sort}*&quot;&quot;,o.partition{_1=~/x/i}*&quot;&quot;,e,s,s[-1],s.chop+?X+a,e,[e.swapcase,e].map{_1.delete&quot;a-z&quot;}.min_by{_1.size},(0...i).map{|i|o.map{_1[i]}.reverse}*&quot;&quot;,e,(y=*0...e.size).combination(s.size).lazy.map{|i|y.map{e[(i|y).index _1]}*&quot;&quot;},a+s.reverse][x.ord%65]||e].map{_&lt;&lt;[_1,p==?N?d.gsub(/\d*N\d*/){i}:d,*r,*n&amp;&amp;i]}}):$&gt;&lt;&lt;[e,*r]*&quot; &quot;+$/}
+</pre></details><p class="links"><a href="https://github.com/dills122/tiny-tongues/tree/main/entries/patter">Its folder on GitHub</a> <a href="https://github.com/dills122/tiny-tongues/blob/main/entries/patter/README.md">The language guide</a> <a href="https://github.com/dills122/tiny-tongues/blob/main/entries/patter/notes.md">Every byte trick</a></p>
+</section>
+<section class="band" id="piggyback">
+<div class="top"><span class="num">3</span><div><h2>Piggyback</h2><p class="tag">Toys that move: every character rides on the one before it</p></div></div>
+<p class="facts"><b>468 bytes</b> of Perl · 87.6 points · The Performer</p>
+<p>A mark changes everything written after it. Spin, go out along an arm and paint an earth, then spin again and paint a moon, and the moon goes round the earth while the earth goes round the sun. The output is an animated web page.</p>
+<div class="toy" data-lang="piggyback"><div><label for="in-piggyback">Program</label>
+<textarea id="in-piggyback" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+<div class="pick"></div><small>Change a number and watch. Only tested in Chrome.</small></div>
+<div><div class="lab"><span>Output</span><span class="count" aria-live="polite"></span></div><div class="screen" id="out-piggyback"></div></div></div>
+<div class="two"><div><h3>Reading 🌞&gt;9----🌍&gt;3--🌙</h3><dl><dt>🌞</dt><dd>Any text or emoji is painted as itself.</dd><dt>&gt;9</dt><dd>Everything from here on spins, once every 9 seconds.</dd><dt>----</dt><dd>Step out along an arm.</dd><dt>🌍</dt><dd>The earth, riding on the end of the arm.</dd><dt>&gt;3--🌙</dt><dd>Spin again, three times faster, step out, and paint a moon.</dd><dt>{ }8</dt><dd>Not used here: write what is inside 8 times, each an eighth of a turn behind the last.</dd></dl></div>
+<div><h3>Inside the 468 bytes</h3><p>Each mark opens an HTML tag and never closes it, so the rest of the program falls inside that tag and rides along. The browser does the parsing. The symbol for a motion is also the name of its CSS animation, so a new motion costs about 11 bytes. The program is stored compressed and unpacks itself.</p><h3>What the judge found</h3><p>The judge built a compass, a timed quarter turn, a row of pendulums, a breathing flower and a windmill, and froze them at set moments. All five moved as the README says.</p></div></div>
+<details><summary>The program inside its 468 compressed bytes</summary><pre>$_=&lt;&gt;;1while s/{([^{]*?)}([\d.]*\d)/&quot;$1&#x27;$2&quot;x$2/e;print&quot;﻿&lt;pre&gt;&quot;.s{(.*?)(?|([%*&lt;/#&#x27;&gt;^|~])([\d.]*\d)|([][ -]|$))}{&quot;&lt;e&gt;$1&lt;/e&gt;&quot;.($2eq&quot;-&quot;?&quot;─&quot;:$2eq&quot;]&quot;?&quot;&lt;/r&gt;&quot;:$2eq&quot;[&quot;?&quot;&lt;r&gt;&quot;:$2eq&quot;&#x27;&quot;?($y+=1-1/$3)x0:$3?&quot;&lt;o style=&#x27;&quot;.($2eq&quot;%&quot;?&quot;zoom:$3%&quot;:$2eq&quot;#&quot;?&quot;color:#$3&quot;:$2eq&quot;/&quot;?&quot;rotate:$3deg&quot;:$2eq&quot;|&quot;?&quot;rotate:x $3deg&quot;:&quot;animation:\\$2 $3s -&quot;.$y*$3.&quot;s 1e5 &quot;.($2gt&quot;@&quot;?&quot;ease-in-out&quot;:linear)).&quot;&#x27;&gt;&quot;:$2)}erg.&#x27;&lt;style&gt;*{transform-style:preserve-3d;position:fixed}pre{inset:45vh 50vw;font:5vh/0 monospace;perspective:95vh}e{translate:-50%}o{width:0}@keyframes \&gt;{to{rotate:360deg}}@keyframes \^{50%{translate:0-2em}}@keyframes \&lt;{to{rotate:-360deg}}@keyframes \~{0%,to{rotate:-36deg}50%{rotate:36deg}}@keyframes \*{50%{scale:0&#x27;</pre></details><p class="links"><a href="https://github.com/dills122/tiny-tongues/tree/main/entries/piggyback">Its folder on GitHub</a> <a href="https://github.com/dills122/tiny-tongues/blob/main/entries/piggyback/README.md">The language guide</a> <a href="https://github.com/dills122/tiny-tongues/blob/main/entries/piggyback/notes.md">Every byte trick</a></p>
+</section>
+<section class="band pale" id="shibori">
+<div class="top"><span class="num">4</span><div><h2>Shibori</h2><p class="tag">Fold the cloth, dip it in dye, open it out</p></div></div>
+<p class="facts"><b>223 bytes</b> of Ruby · 86.0 points · The Miser</p>
+<p>Shibori is the Japanese craft of folding cloth, dipping the edges in indigo and opening it out. Here each fold multiplies whatever you do next, so a few characters make a snowflake, a quilt or a tartan.</p>
+<div class="toy" data-lang="shibori"><div><label for="in-shibori">Program</label>
+<textarea id="in-shibori" rows="2" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+<div class="pick"></div><small>Steps, then a size, then the dyes, starting with bare cloth.</small></div>
+<div><div class="lab"><span>Output</span><span class="count" aria-live="polite"></span></div><div class="screen" id="out-shibori"></div></div></div>
+<div class="two"><div><h3>Reading 22@e2c&amp;&amp;</h3><dl><dt>22</dt><dd>Pleat the cloth in half both ways, so there is a crease through the middle.</dd><dt>@</dt><dd>Gather it to a point at the centre. Dips now make discs.</dd><dt>e</dt><dd>Dip the near edge. a reaches a fourteenth of the way in, e reaches five.</dd><dt>2c</dt><dd>Pleat the angle in two, then dip a smaller disc.</dd><dt>&amp;&amp;</dt><dd>Each &amp; does everything so far once more on the folded cloth, so two of them make four rounds.</dd></dl></div>
+<div><h3>Inside the 223 bytes</h3><p>Nothing is ever unfolded. Each square of the finished cloth asks where the folds would have carried it, and counts how often it would have got wet. The cloth is 1.57 wide, which is a quarter circle in radians, so angles already fit it and need no scaling.</p><h3>What the judge found</h3><p>The judge predicted four cloths square by square from the README: a flag, a frame, a big X, and a check on the repeat step. All four matched. Every fold mirrors, so spirals and pinwheels are out of reach.</p></div></div>
+<details><summary>All 218 bytes (5 more for flags)</summary><pre>s,w,p=*$F,&quot;⬜🟦🟪⬛&quot;
+s[$&amp;]=$`while s=~/&amp;/
+r=(0..a=1.57)%(a/w.to_i)
+r.map{|j|puts r.map{|i|x,y=i,j
+(p*99)[s.bytes.count{|b|x,y=[[x+y,x-y],[y,b%16*x%3.14-a],(x+y.i).polar,[i,j]][b/16-2]||[y,x]
+b-96&gt;9*y=y.abs}]}*&quot;&quot;}</pre></details><p class="links"><a href="https://github.com/dills122/tiny-tongues/tree/main/entries/shibori">Its folder on GitHub</a> <a href="https://github.com/dills122/tiny-tongues/blob/main/entries/shibori/README.md">The language guide</a> <a href="https://github.com/dills122/tiny-tongues/blob/main/entries/shibori/notes.md">Every byte trick</a></p>
+</section>
+<section class="band" id="umpteen">
+<div class="top"><span class="num">5</span><div><h2>Umpteen</h2><p class="tag">How many ways are there? All the answers at once</p></div></div>
+<p class="facts"><b>259 bytes</b> of x86 machine code · 84.9 points · The Machinist</p>
+<p>Describe a pile of sizes, and it prints how many ways there are to reach every total from 0 to 100. It reads like a pattern matcher that answers “how many?” instead of “does it match?”.</p>
+<div class="toy" data-lang="umpteen"><div><label for="in-umpteen">Program</label>
+<textarea id="in-umpteen" rows="2" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+<div class="pick"></div><small>Each row is a total, then the number of ways to reach it.</small></div>
+<div><div class="lab"><span>Output</span><span class="count" aria-live="polite"></span></div><div class="screen" id="out-umpteen"></div></div></div>
+<div class="two"><div><h3>Reading 3(6[n])</h3><dl><dt>n</dt><dd>The number of the current round: 1, 2, 3 and so on.</dd><dt>6[ ]</dt><dd>Pick one of six rounds. So 6[n] is one of 1 to 6, which is a die.</dd><dt>3( )</dt><dd>Do it three times, one after another: three dice.</dd><dt>{ }</dt><dd>Not used here: any number of times. {5} is any number of fives.</dd><dt>,</dt><dd>Not used here: or. (1,5) is a 1 or a 5.</dd></dl></div>
+<div><h3>Inside the 259 bytes</h3><p>There is no interpreter underneath: the 259 bytes are the program, file header included. All 101 answers sit side by side as one 10,100-digit number. “And a 5” moves the whole number along, and “or” is one addition, done by a 7-byte loop around aaa, an x86 instruction from 1978 for adding decimal digits.</p><h3>What the judge found</h3><p>The binary was rebuilt from its assembly source, byte for byte. It matched exact answers on ten counting problems, from coins to 69 factorial. Counts past 99 digits come out garbled, as its README warns.</p></div></div>
+<details><summary>All 259 bytes</summary><pre>7f 45 4c 46 01 00 00 00 00 00 00 00 00 00 01 00
+02 00 03 00 20 00 01 00 20 00 01 00 04 00 00 00
+b0 03 89 e7 bd 74 27 00 00 ba 20 00 01 00 29 d7
+8d 0c af cd 80 fd fe 44 6f 64 55 51 eb 2c 6b c9
+0a 00 c1 8a 06 46 d4 57 2c 30 73 f2 04 50 7b 28
+52 56 49 89 cb f6 df 6b cd 02 3c 44 74 06 f6 df
+29 ef 89 e9 89 fe 29 ef f3 a4 5e 56 53 43 0f 4f
+d3 b0 40 b9 d1 fe ff ff 56 6b f1 9c 01 fe 89 e9
+f3 a4 01 ef 5e 3c 40 74 ba 3c 37 89 d1 74 b4 60
+89 fe 01 ef 89 e9 ac 12 07 37 aa e2 f9 61 3c 4c
+74 cf 5b 18 fb 72 04 3c 26 74 bf 96 8d 34 2f 8d
+3c 6e 89 e9 f3 a4 73 aa 96 91 59 5a 6b cd 03 f3
+aa 8d 3c af 84 f6 74 bf 89 f2 87 f7 b3 64 b0 0a
+aa b1 64 ac 0c 30 aa e2 fa 47 38 07 74 fb 72 10
+4f b0 20 aa 89 d8 d4 0a 04 30 aa c1 e8 08 75 f6
+4b 79 db f7 db 8d 4f 01 29 fa b0 04 cd 80 89 d8
+4b cd 80</pre></details><p class="links"><a href="https://github.com/dills122/tiny-tongues/tree/main/entries/umpteen">Its folder on GitHub</a> <a href="https://github.com/dills122/tiny-tongues/blob/main/entries/umpteen/README.md">The language guide</a> <a href="https://github.com/dills122/tiny-tongues/blob/main/entries/umpteen/notes.md">Every byte trick</a></p>
+</section>
+<section class="band pale" id="passim">
+<div class="top"><span class="num">6</span><div><h2>Passim</h2><p class="tag">Write the index at the back of the book; it writes the book</p></div></div>
+<p class="facts"><b>502 bytes</b> of Perl · 84.1 points · The Trickster</p>
+<p>A program is the index at the back of a book: a term, then the pages it is on. Running it writes the book, page by page, so anything you know by where it falls is easy. Nobody who finds one of these files would take it for code.</p>
+<div class="toy" data-lang="passim"><div><label for="in-passim">Program</label>
+<textarea id="in-passim" rows="9" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+<div class="pick"></div><small>Each page of the book is a line of output. The largest page number sets the length.</small></div>
+<div><div class="lab"><span>Output</span><span class="count" aria-live="polite"></span></div><div class="screen" id="out-passim"></div></div></div>
+<div class="two"><div><h3>Reading an index</h3><dl><dt>Fizz, 3, 6ff.</dt><dd>Fizz is on pages 3, 6, 9 and so on. ff. carries on the step.</dd><dt>Buzz, 5, 10ff-100</dt><dd>The same for fives, stopping at page 100, which is where the book ends.</dd><dt>passim</dt><dd>On every page.</dd><dt>not, see</dt><dd>Take pages away, or borrow another entry&#x27;s pages.</dd><dt>#, @</dt><dd>Inside a term: how many times it has come up, and the page number.</dd></dl></div>
+<div><h3>Inside the 502 bytes</h3><p>It rewrites each entry in three steps: ranges and patterns are written out in full, names are swapped for their pages, and what is left is a list of numbers to copy the term onto. One short pattern decides every line break. A normal page gets one, an empty page vanishes, and a page ending in a space runs on into the next, which is how it draws pictures.</p><h3>What the judge found</h3><p>All six of the judge&#x27;s programs printed as predicted, among them The House That Jack Built, a launch countdown and a plant rota. It lost one point for Told, because a quirk with the final line break is not in the README.</p></div></div>
+<details><summary>All 499 bytes (3 more for a flag)</summary><pre>s/passim/1-/g;\@p[/[;,-] ?\K\d+/g];s{(^  )?(.*?), (\d.*|see .*)}{$i=$n=$1&amp;&amp;&quot;
+&quot;;$t=$2;for(split&quot;;&quot;,$3){s/((\d+, )?(\d+, )(?=\d+f))?\K(\d+)[-f]+(\d*)/$m=$5||$#p;$s=$c=$4;$d=$3?$c-$3:$m&lt;=&gt;$c;$s.=&quot; $c&quot;while($m-($c+=$d+=$2&amp;&amp;$4-2*$3+$2))*$d&gt;=!$d;$s/ge;s{(see |also |not |(?=\d+ a))+\K(\d+ after )?([^,]+)}{$x=$2;($h{$3}||$3)=~s/\d+/$&amp;+$x/ger}ge;for$p(/\d+/g){$h{$t}.=&quot; $p&quot;,$p[$p].=$n.$t=~s/ ?\(.*?\)|(.*?)~/$1x$i/ger=~s/#/$i/gr=~s/@/$p/gr if$i++,!/not.* $p\b/}}}gem;print$_=$p[$_]//$_,&quot;
+&quot;x/\S$/ for 1..$#p</pre></details><p class="links"><a href="https://github.com/dills122/tiny-tongues/tree/main/entries/passim">Its folder on GitHub</a> <a href="https://github.com/dills122/tiny-tongues/blob/main/entries/passim/README.md">The language guide</a> <a href="https://github.com/dills122/tiny-tongues/blob/main/entries/passim/notes.md">Every byte trick</a></p>
+</section>
+<footer class="band pink"><p>The boxes on this page run readable JavaScript versions of the six languages, tested against the originals on every example and on hundreds of random programs. The byte counts are for the originals.</p></footer>
+</main>
+
+<script src="play.js"></script>
+<script>
+{
+const TRY={"etc": [["Triangles", "|\\\n|_\\\n|\\ |\n\n|\\    \n|_\\   |"], ["Bricks", "|___|\n__|_\n|"], ["Honeycomb", " /\\  /\n/  \\/\n|  ||\n\\  /\n /\\  /"], ["Counting in binary", "00000 \n10000 \n01\n11\n\n101"], ["DNA to RNA", "ACGT GATTACA \nugca"], ["Boxes", "/\\_\\/\n\\/_\n_\\/\\_\n\n/"], ["Matching brackets", "(((()())())())() (()((()))())(())  \n1234444333222111"], ["Stairs", "#\n##"]], "patter": [["Baby Hummer", "IIIX\nCF(C?F2)FC2FO"], ["Broken version", "IIIX\nCF(C?F3)FC2FO"], ["As a script", "IIIX\nyou hold four cards, face down. remember the bottom one: that is X.\nCut 1 card from top to bottom, and Flip the next one face up.\n(now Cut as deep as you like? then Flip the top 2 over together)\nas many times as you please, until you are sure they are lost.\nmy turn: Flip 1, Cut 2, Flip 1.\nthe Odd one out is your card!"], ["21 card trick", "I\nA20M?(P3I7C14)3L11"], ["Find the shuffles", "X\nA51(C26(C26)?1P26)C9G@XL"], ["Gilbreath principle", "SHCDSHCDSHCD\nDNRNH4"], ["Kruskal, digits of e", "27182818284594523536287471352662\nB0?9(BV)99L"], ["Kruskal, digits of pi", "31415926535897932384626433832795\nB0?9(BV)99L"]], "piggyback": [["Merry-go-round", "[#002|90/270             /90|270%9000██]#999%130[/90-----][/270------🚩/180--/270|75>9{[---------*2🟡]/45}8]{[|75>9         <9|285[/270----][/90--]^3🐎]}8"], ["Sun, earth, moon", "[#001%9000█]#999🌞[>4----🟠][>9---------🌍>3---🌙]"], ["Octopus", "%150{[{~3--%80}9]/45}8%200🐙"], ["Double helix", "%200/270      /180{[/270|90>4|270[--🔴]/180--🔵] }12"], ["Runner", "%160[/270  /90😀]/90[~1--/330~1--]'2[~1--/330~1--]----'2[~1--/30~1--]'2[~1--/30~1--]"], ["Big wheel", "{[>20---------<20🚃]}9[/70------------][/110------------]"], ["Clock", "{[          ●]/30}12[/270>60---------][>720-----]/90          ~2-----🟡"], ["Rose curve", "{[>9       <9<9<9       #909●]}90"]], "shibori": [["Snowflake", "22@e2c&& 48 ⬛🟪🟦⬜"], ["Quilt star", "22/bd& 48 ⬛🟥🟧🟨"], ["Tartan", "22cc&& 40 🟩🟦🟥⬛"], ["Rose window", "22@44/fc 48"], ["Patchwork", "22/gkeg& 48 🟦🟨🟧🟥"], ["Night sky", "22/g@ed&& 48 ⬛🟪🟦⬜"], ["Sunburst", "22@`6`g 32 🟥🟨"], ["Addition table", "11bbddffhhjjllnn 7 01234567"]], "umpteen": [["Change for a dollar", "{1}{5}{10}{25}{50}{100}"], ["Three dice", "3(6[n])"], ["Sums of whole numbers", "100({n})\n\nPartitions: how many ways are there to write a number as a sum of whole numbers, order ignored?\nIn the 1910s Percy MacMahon worked out this table by hand (he went on to 200), and Hardy and\nRamanujan tested their famous formula against it. Here it is in 8 bytes: 100 rounds, and round n\nadds any number of n-s, so any number of 1s, of 2s, of 3s... Row 100 is 190569292."], ["Lottery tickets", "49(,1)"], ["Primes have 2", "99[n {n}]\n\nPick an n, then use one or more of it. Row by row: how many divisors a number has. The primes are the rows with 2."], ["Darts checkouts", "2(0,20[n,nn,nnn],25,50)(20[nn],50)\n\nDarts checkouts: finish on exactly this score with three darts. Two darts that may miss (0), or\nscore 1 to 20 single, double or treble, or 25, or 50; then a double or the bull to finish.\nEvery score from 2 up can be done. For 100 there are 548 ways."], ["Climbing stairs", "{1,2}"], ["Hawaiian words", "{5[1],8[1]5[1]}\n\nHow many words could Hawaiian have? It has 5 vowels and 8 consonants, and a consonant must be\nfollowed by a vowel. So a word is any number of: a vowel (5 ways, 1 letter), or a consonant and\na vowel. Row by row: words of 1 letter, 2 letters, 3 letters... all the way to 100 letters."]], "passim": [["Twelve Days", "INDEX OF GIFTS\n\nOn the , passim\n1st, 1\n2nd, 2\n3rd, 3\n#th, passim, not 1-3\n day of Christmas my true love gave to me, passim\n  Twelve drummers drumming, 12\n  Eleven pipers piping, 11ff.\n  Ten lords a-leaping, 10ff.\n  Nine ladies dancing, 9ff.\n  Eight maids a-milking, 8ff.\n  Seven swans a-swimming, 7ff.\n  Six geese a-laying, 6ff.\n  Five gold rings, 5ff.\n  Four calling birds, 4ff.\n  Three French hens, 3ff.\n  Two turtle doves, 2ff.\n  And a partridge in a pear tree, 2ff.\n  A partridge in a pear tree, 1\n  , passim"], ["FizzBuzz", "Fizz, 3, 6f\nBuzz, 5, 10f-100"], ["Moon", "NIGHT SKY, twenty-six to a row\n\n  , 27, 53ff-260\nO, 5, 35, 64ff-239; 6, 36, 65ff-240; 7, 37, 66ff-241; 38, 67, 95ff-216\n*, 3, 22, 56, 78, 102, 129, 141, 176, 185, 210, 230, 257\n., passim, not O, not *\n , passim"], ["Triangle", "  , 32, 63ff-496\n*, 16; 30 after *, 32 after *; 60 after *, 64 after *; 120 after *, 128 after *; 240 after *, 256 after *\n , passim, not *\n , passim"], ["Calendar", "JANUARY\n\nMo Tu We Th Fr Sa Su, 1\n           , 1\n  , 5, 12ff.\n , 1-9\n#, 1-31\n , passim"], ["Kitchen rota", "KITCHEN DUTIES\n\nDay #: , 1-28\nAnn cooks, 1, 4ff.\nBen cooks, 2, 5ff.\nCleo cooks, 3, 6ff.\n  Bins out tonight, 4, 11ff.\n  Bins back in, 1 after Bins out tonight\n  Week # done, 7, 14ff."], ["Prime numbers", "(one), 1\n(composite), 4, 6ff.; 6, 9ff.; 10, 15ff.; 14, 21ff-100"], ["99 bottles", "# bottles of beer on the wall, 99-1, not 99\n1 bottle of beer on the wall, 99\n  # bottles of beer, 99-1, not 99\n  1 bottle of beer, 99\n  Take one down, pass it around, passim\n  # bottles of beer on the wall, 98-1, not 98\n  1 bottle of beer on the wall, 98\n  No bottles of beer on the wall, 99\n  , passim"]]};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DYE={'⬛':'#23161c','⬜':'#ffffff','🟪':'#8e5bd0','🟦':'#2f7de1','🟥':'#e23b3b','🟧':'#f28c28','🟨':'#ffd23e','🟩':'#2fa35a','🟫':'#7b4a2b'};
+const marked=(prog,page)=>{const typed=prog.split('\n');return page.split('\n').slice(0,32).map((l,i)=>{const n=Math.min((typed[i]||'').length,48);return `<b>${esc(l.slice(0,n))}</b>${esc(l.slice(n))}`})};
+const text=(el,out)=>{el.innerHTML='<pre tabindex="0"></pre>';el.firstChild.textContent=out||'(nothing)'};
+const show={
+  etc(el,out,prog){el.innerHTML=`<pre>${marked(prog,out).join('\n')}</pre>`},
+  piggyback(el,out){
+    const go=()=>{const f=document.createElement('iframe');f.title='The toy, moving';f.setAttribute('sandbox','');f.srcdoc=out;el.replaceChildren(f)};
+    if(!still)return go();
+    el.innerHTML='<div class="hold"><button type="button">Play the animation</button></div>';el.querySelector('button').onclick=go;
+  },
+  shibori(el,out){
+    const rows=out.trimEnd().split('\n').map(r=>[...r]);
+    if(rows.some(r=>r.length!==rows[0].length||r.some(d=>!DYE[d])))return text(el,out);
+    const k=document.createElement('canvas'),g=k.getContext('2d');k.width=rows[0].length;k.height=rows.length;k.setAttribute('role','img');k.setAttribute('aria-label','The finished cloth');
+    rows.forEach((r,y)=>r.forEach((d,x)=>{g.fillStyle=DYE[d];g.fillRect(x,y,1,1)}));el.replaceChildren(k);
+  },
+};
+const boxes={};
+document.querySelectorAll('.toy').forEach(toy=>{
+  const id=toy.dataset.lang,box=toy.querySelector('textarea'),screen=toy.querySelector('.screen'),pick=toy.querySelector('.pick'),count=toy.querySelector('.count');
+  let wait;
+  const run=()=>{
+    const prog=box.value,n=new TextEncoder().encode(prog.replace(/\n$/,'')).length;
+    count.textContent=`from ${n.toLocaleString('en')} byte${n===1?'':'s'}`;
+    pick.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',TRY[id][i][1]===prog));
+    try{(show[id]||text)(screen,play[id](prog),prog)}catch(e){screen.innerHTML='<p class="oops"></p>';screen.firstChild.textContent=e instanceof RangeError||e instanceof TypeError||e instanceof SyntaxError?'That program does not run. Check for a missing bracket or number.':e.message}
+  };
+  pick.innerHTML=TRY[id].map(t=>`<button type="button">${esc(t[0])}</button>`).join('');
+  pick.onclick=e=>{const b=e.target.closest('button');if(b){box.value=TRY[id][[...pick.children].indexOf(b)][1];run()}};
+  box.oninput=()=>{clearTimeout(wait);wait=setTimeout(run,180)};
+  box.value=TRY[id][0][1];boxes[id]={box,run};
+});
+const start=saved=>{for(const id in boxes){if(typeof saved?.[id]==='string')boxes[id].box.value=saved[id];boxes[id].run()}};
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>Object.fromEntries(Object.entries(boxes).map(([id,b])=>[id,b.box.value])));
+if(hot?.ready)hot.ready(start);else start(hot?.data);
+
+const grow=document.getElementById('grow'),first=TRY.etc[0][1],lines=marked(first,play.etc(first)),blank=lines.map(()=>' ');
+if(still)grow.innerHTML=lines.join('\n');
+else{let n=0;grow.innerHTML=blank.join('\n');const step=()=>{n++;grow.innerHTML=lines.map((l,i)=>i<n?l:' ').join('\n');if(n<32)setTimeout(step,n<6?160:70)};step()}
+}
+</script></body></html>

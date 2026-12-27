@@ -1,0 +1,3 @@
+{"name": "Piggyback", "tagline": "Toys that move: every character rides on the one before it",
+ "for": "Making things that turn, swing, hop and wriggle (orreries, clocks, fairground rides, creatures, loading spinners) as a web page.",
+ "host": "perl", "source": "piggyback.pl", "run": "perl {src} {p}", "flags": ""}

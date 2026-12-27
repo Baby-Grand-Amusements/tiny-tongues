@@ -1,0 +1,4 @@
+{"name": "Patter",
+ "tagline": "Card tricks, performed for every spectator who could exist",
+ "for": "Writing self-working card tricks and proving they cannot fail, or finding the choices that break them.",
+ "host": "ruby", "source": "patter.rb", "run": "ruby -Kn {src} {p}", "flags": "-Kn"}

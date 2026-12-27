@@ -1,0 +1,5 @@
+2(0,20[n,nn,nnn],25,50)(20[nn],50)
+
+Darts checkouts: finish on exactly this score with three darts. Two darts that may miss (0), or
+score 1 to 20 single, double or treble, or 25, or 50; then a double or the bull to finish.
+Every score from 2 up can be done. For 100 there are 548 ways.

@@ -1,0 +1,6 @@
+100({n})
+
+Partitions: how many ways are there to write a number as a sum of whole numbers, order ignored?
+In the 1910s Percy MacMahon worked out this table by hand (he went on to 200), and Hardy and
+Ramanujan tested their famous formula against it. Here it is in 8 bytes: 100 rounds, and round n
+adds any number of n-s, so any number of 1s, of 2s, of 3s... Row 100 is 190569292.

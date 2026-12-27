@@ -1,0 +1,3 @@
+{"name": "Umpteen", "tagline": "How many ways are there? All the answers at once",
+ "for": "Counting the ways to reach a total: coins, dice, darts, tilings, partitions, words, card shuffles.",
+ "host": "nasm", "source": "umpteen", "build": "install -m755 {src} {out}", "run": "{out} < {p}", "flags": ""}

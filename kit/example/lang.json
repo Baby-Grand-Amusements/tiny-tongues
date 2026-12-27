@@ -1,0 +1,3 @@
+{"name": "Bunting", "tagline": "Text that repeats, inside text that repeats",
+ "for": "Drawing borders, grids and patterns out of nested repeats.",
+ "host": "python3", "source": "bunting.py", "run": "python3 {src} {p}", "flags": ""}

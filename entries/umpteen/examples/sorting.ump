@@ -1,0 +1,4 @@
+9(n{1})
+
+The 3628800 orders of ten cards, by how many swaps of neighbours it takes to sort them.
+The second card moves past at most 1 other, the third past at most 2, the tenth past at most 9.

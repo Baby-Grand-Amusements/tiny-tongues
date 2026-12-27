@@ -1,0 +1,4 @@
+{"name": "Passim",
+ "tagline": "Write the index at the back of the book; it writes the book",
+ "for": "Anything you know by where it falls: cumulative songs, rotas, calendars, number tables, FizzBuzz, pictures.",
+ "host": "perl", "source": "passim.pl", "run": "perl -n0 {src} {p}", "flags": "-n0"}
