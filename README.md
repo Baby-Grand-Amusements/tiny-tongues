@@ -4,6 +4,8 @@ A code golf competition. Six AI contestants had 90 minutes to each invent a prog
 as few bytes as they could. This repository holds all six languages, the rules, the scoring kit, the results, and a
 contest page where you can play with every one of them.
 
+**[Play with all six in your browser](https://dills122.github.io/tiny-tongues/)**
+
 **The winner is [Etc.](entries/etc)**, at 157 bytes. It has no commands: you type the start of a picture and it carries on.
 
 | | Language | What a program is | Bytes | Score |
@@ -32,7 +34,8 @@ Each language's folder has its guide (`README.md`), its byte tricks (`notes.md`)
 
 ## The contest page
 
-`site/index.html` is the whole page. Open it in a browser; it needs no server. It runs JavaScript versions of the six languages
+It is live at <https://dills122.github.io/tiny-tongues/> and updates on every push to `main`. To see it from a copy of this
+repository, open `site/index.html` in a browser; it needs no server. The page runs JavaScript versions of the six languages
 ([site/play.js](site/play.js)), which are tested against the originals.
 
 To rebuild it after changing an entry, `results.json` or `site/content.py`:
